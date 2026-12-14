@@ -1,0 +1,56 @@
+{
+  "name": "@cckbc/dsh-session-recycle-bin",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "description": "Adds Delete session to the session row menu. Deleted sessions go to a local recycle bin with a 15-day default retention (adjustable to 7, 15 or 30 days), where they can be restored or permanently deleted.",
+  "license": "MIT",
+  "author": "cckbc",
+  "homepage": "https://github.com/cckbc/dsh-session-recycle-bin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cckbc/dsh-session-recycle-bin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cckbc/dsh-session-recycle-bin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "delete",
+    "recycle-bin"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./icon.png",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.png",
+    "images/*.png",
+    "locale/*.json",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ]
+}
